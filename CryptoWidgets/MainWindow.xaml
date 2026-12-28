@@ -1,0 +1,251 @@
+<Window x:Class="CryptoWidgets.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CryptoWidgets"
+        Width="342"
+        SizeToContent="Height"
+        MaxHeight="580"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Icon="pack://application:,,,/Assets/app.ico">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    </Window.Resources>
+
+    <!-- Outer margin for drop shadow -->
+    <Grid Margin="14">
+        <Border Background="{DynamicResource WidgetBackgroundBrush}"
+                BorderBrush="{DynamicResource WidgetBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="18"
+                MouseLeftButtonDown="Header_MouseLeftButtonDown">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="24"
+                                  ShadowDepth="6"
+                                  Opacity="0.45"
+                                  Color="{DynamicResource ShadowColor}"/>
+            </Border.Effect>
+
+            <Grid Margin="14,12,14,11">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <Grid Grid.Row="0" Margin="0,0,0,10" Background="Transparent">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0">
+                        <Image Source="pack://application:,,,/Assets/app.png"
+                               Width="20" Height="20"
+                               Margin="0,0,7,0"
+                               RenderOptions.BitmapScalingMode="HighQuality"
+                               VerticalAlignment="Center"/>
+                        <TextBlock Text="CryptoWidgets"
+                                   FontSize="13.5"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"
+                                   VerticalAlignment="Center"/>
+                        <Ellipse x:Name="StatusDot"
+                                 Width="7" Height="7"
+                                 Fill="{DynamicResource PositiveBrush}"
+                                 Margin="7,1,0,0"
+                                 VerticalAlignment="Center"
+                                 ToolTip="Статус подключения"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Button x:Name="RefreshBtn"
+                                Style="{StaticResource WidgetIconButton}"
+                                Content="&#x21BB;"
+                                ToolTip="Обновить цены"
+                                Click="RefreshBtn_Click"/>
+                        <Button x:Name="ThemeBtn"
+                                Style="{StaticResource WidgetIconButton}"
+                                Content="&#x263E;"
+                                ToolTip="Переключить тему"
+                                Click="ThemeBtn_Click"/>
+                        <Button x:Name="PinBtn"
+                                Style="{StaticResource WidgetIconButton}"
+                                Content="&#x1F4CC;"
+                                FontSize="11.5"
+                                ToolTip="Закрепить поверх окон"
+                                Click="PinBtn_Click"/>
+                        <Button x:Name="SettingsBtn"
+                                Style="{StaticResource WidgetIconButton}"
+                                Content="&#x2699;"
+                                ToolTip="Настройки"
+                                Click="SettingsBtn_Click"/>
+                        <Button x:Name="HideBtn"
+                                Style="{StaticResource WidgetIconButton}"
+                                Content="&#x2013;"
+                                ToolTip="Скрыть в трей"
+                                Click="HideBtn_Click"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Assets List -->
+                <ScrollViewer Grid.Row="1"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              MaxHeight="420">
+                    <StackPanel>
+                        <ItemsControl x:Name="AssetsList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border x:Name="RowCard"
+                                            Background="{DynamicResource CardBackgroundBrush}"
+                                            BorderBrush="{DynamicResource DividerBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="12"
+                                            Margin="0,0,0,7"
+                                            Padding="10,8"
+                                            Cursor="Arrow">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- Coin badge -->
+                                            <Border Grid.Column="0"
+                                                    Width="30" Height="30"
+                                                    CornerRadius="15"
+                                                    Background="{Binding BadgeColorHex}"
+                                                    Margin="0,0,10,0"
+                                                    VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding ShortLetter}"
+                                                           Foreground="White"
+                                                           FontWeight="Bold"
+                                                           FontSize="13"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"/>
+                                            </Border>
+
+                                            <!-- Symbol & name -->
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Symbol}"
+                                                           FontSize="13"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                                <TextBlock Text="{Binding SubtitleText}"
+                                                           FontSize="10.5"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+
+                                            <!-- Price & 24h change -->
+                                            <StackPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="6,0,0,0">
+                                                <TextBlock Text="{Binding PriceFormatted}"
+                                                           FontSize="13"
+                                                           FontWeight="SemiBold"
+                                                           HorizontalAlignment="Right"
+                                                           Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                                <Border x:Name="ChangePill"
+                                                        CornerRadius="6"
+                                                        Padding="6,1.5"
+                                                        Margin="0,2,0,0"
+                                                        HorizontalAlignment="Right"
+                                                        Background="{DynamicResource DividerBrush}">
+                                                    <TextBlock x:Name="ChangeText"
+                                                               Text="{Binding ChangeFormatted}"
+                                                               FontSize="10.5"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                                </Border>
+                                            </StackPanel>
+
+                                            <!-- Pop-out mini widget button -->
+                                            <Button x:Name="PopOutBtn"
+                                                    Grid.Column="3"
+                                                    Width="20" Height="22"
+                                                    Margin="4,0,-3,0"
+                                                    Opacity="0.35"
+                                                    Style="{StaticResource WidgetIconButton}"
+                                                    Content="&#x29C9;"
+                                                    FontSize="11"
+                                                    ToolTip="Вынести отдельным мини-виджетом"
+                                                    Click="PopOutBtn_Click"
+                                                    Tag="{Binding}"/>
+                                        </Grid>
+                                    </Border>
+
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding IsPositive}" Value="True">
+                                            <Setter TargetName="ChangePill" Property="Background" Value="{DynamicResource PositiveBgBrush}"/>
+                                            <Setter TargetName="ChangeText" Property="Foreground" Value="{DynamicResource PositiveBrush}"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsNegative}" Value="True">
+                                            <Setter TargetName="ChangePill" Property="Background" Value="{DynamicResource NegativeBgBrush}"/>
+                                            <Setter TargetName="ChangeText" Property="Foreground" Value="{DynamicResource NegativeBrush}"/>
+                                        </DataTrigger>
+                                        <Trigger SourceName="RowCard" Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="RowCard" Property="Background" Value="{DynamicResource CardHoverBrush}"/>
+                                            <Setter TargetName="PopOutBtn" Property="Opacity" Value="1"/>
+                                        </Trigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <!-- Empty state -->
+                        <Border x:Name="EmptyState"
+                                Visibility="Collapsed"
+                                Background="{DynamicResource CardBackgroundBrush}"
+                                CornerRadius="12"
+                                Padding="16,20"
+                                Margin="0,0,0,6">
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock Text="Список активов пуст"
+                                           FontSize="12.5"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource PrimaryTextBrush}"
+                                           HorizontalAlignment="Center"/>
+                                <TextBlock Text="Добавьте монеты через настройки"
+                                           FontSize="11"
+                                           Foreground="{DynamicResource SecondaryTextBrush}"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,3,0,10"/>
+                                <Button Content="Открыть настройки"
+                                        Style="{StaticResource AccentButton}"
+                                        Padding="12,5"
+                                        FontSize="11.5"
+                                        Click="SettingsBtn_Click"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Footer -->
+                <Grid Grid.Row="2" Margin="2,4,2,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="StatusText"
+                               Text="Загрузка котировок..."
+                               FontSize="10.5"
+                               Foreground="{DynamicResource MutedTextBrush}"
+                               VerticalAlignment="Center"/>
+                    <TextBlock x:Name="IntervalText"
+                               Grid.Column="1"
+                               Text="5 сек"
+                               FontSize="10.5"
+                               Foreground="{DynamicResource MutedTextBrush}"
+                               VerticalAlignment="Center"/>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
