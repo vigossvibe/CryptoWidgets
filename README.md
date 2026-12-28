@@ -8,7 +8,15 @@
 
 ## Скриншоты
 
-![Окно настроек CryptoWidgets](docs/screenshots/settings.png)
+<p align="center">
+  <img src="docs/screenshots/main-dark.png" alt="Главный виджет — тёмная тема" width="320" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="docs/screenshots/main-light.png" alt="Главный виджет — светлая тема" width="320" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/settings.png" alt="Окно настроек CryptoWidgets" width="420" />
+</p>
 
 ## Возможности
 
