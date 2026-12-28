@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/settings.png" alt="Окно настроек CryptoWidgets" width="420" />
+  <img src="docs/screenshots/settings-v2.png" alt="Окно настроек CryptoWidgets" width="420" />
 </p>
 
 ## Возможности
